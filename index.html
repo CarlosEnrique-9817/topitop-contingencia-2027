@@ -2,6 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Keep the public address free of campaign tracking parameters.
+(function(){
+ const url=new URL(window.location.href);
+ const keys=[...url.searchParams.keys()].filter(key=>key.toLowerCase().startsWith("utm_"));
+ if(!keys.length)return;
+ for(const key of keys)url.searchParams.delete(key);
+ history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+})();
+</script>
 <title>Topitop | Contingencia eléctrica · Verano 2027</title>
 <meta name="description" content="Mapa de 81 locales y prioridades de atención preventiva para la continuidad operativa en verano 2027.">
 <link rel="canonical" href="https://carlosenrique-9817.github.io/topitop-contingencia-2027/">
